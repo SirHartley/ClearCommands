@@ -76,7 +76,7 @@ Use `rg --files jars/src/com/fs/starfarer/api/commands` for the complete invento
 - memory flags `MemFlags.ENTITY_MISSION_IMPORTANT`, `MemFlags.FLEET_IGNORES_OTHER_FLEETS`, `MemFlags.FLEET_DO_NOT_IGNORE_PLAYER`, `$clearCommands_no_remove` or `$ziggurat`;
 - any member variant (fighters included) has `Tags.SHIP_UNIQUE_SIGNATURE`, `Tags.SHIP_CAN_NOT_SCUTTLE` or `Tags.TAG_NO_AUTOFIT_UNLESS_PLAYER`.
 
-Otherwise it calls `Global.getSector().reportFleetDespawned(fleet, FleetDespawnReason.OTHER, null)` and `loc.removeEntity(fleet)`.
+Otherwise it calls `fleet.despawn(FleetDespawnReason.OTHER, null)`, which reports to sector listeners, the fleet's own event listeners (`RouteManager` and other route owners) and `ListenerUtil` `FleetEventListener`s (`CampaignFleet.despawn`), then `loc.removeEntity(fleet)` so the fleet is gone at once instead of fading out. A listener that sets `setAbortDespawn(true)` keeps the fleet, which is then not removed or counted.
 
 `csmartClear` adds an exclusion set: the active fleets of `RouteManager` routes with source `econ`, `nex_specialForces` or `IndEvo_Shipping`, and fleets whose current assignment description is `Orbiting` (`ORBIT_PASSIVE`, `ORBIT_AGGRESSIVE`) or `Defending` (`DEFEND_LOCATION`). It counts fleets per faction id, sorts the counts largest first, averages the counts ranked between 25% and 50% of the faction list, doubles that as the limit, and clears every faction above the limit or above 100 fleets. Factions `Factions.THREAT`, `Factions.DWELLER` and ids containing `rat_abyssals` print `Skipping Fleets of Faction` and are never cleared by `csmartClear`.
 

@@ -1,4 +1,6 @@
 
+1.0.i - UNRELEASED
+Fixed - Cleared fleets now properly notify the game and other mods (route manager included)
 
 1.0.h
 Adjusted - Updated for 0.98.5a
