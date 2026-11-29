@@ -104,7 +104,9 @@ public class clearCommands_clearFleets implements BaseCommand
 
             if (hasUnique) continue;
 
-            Global.getSector().reportFleetDespawned(fleet, CampaignEventListener.FleetDespawnReason.OTHER, null);
+            fleet.despawn(CampaignEventListener.FleetDespawnReason.OTHER, null);
+            if (!fleet.isDespawning()) continue;
+
             loc.removeEntity(fleet);
             count++;
         }
